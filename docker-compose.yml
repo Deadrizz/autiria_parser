@@ -1,0 +1,49 @@
+services:
+  db:
+    image: postgres:15
+    container_name: pars_db
+    environment:
+      POSTGRES_DB: ${POSTGRESDB_NAME}
+      POSTGRES_USER: ${POSTGRES_USER}
+      POSTGRES_PASSWORD: ${POSTGRES_PASSWORD}
+    healthcheck:
+      test: ['CMD-SHELL','pg_isready -U $$POSTGRES_USER -d $$POSTGRES_DB']
+      interval: 30s
+      timeout: 60s
+      retries: 5
+      start_period: 80s
+    volumes:
+      - postgres_data:/var/lib/postgresql/data
+    ports:
+      - "5432:5432"
+
+  web:
+    build: .
+    container_name: parse_autoria
+
+    working_dir: /app
+
+    volumes:
+      - ./dumps:/app/dumps
+
+    environment:
+      POSTGRES_HOST: db
+    env_file:
+      - .env.example
+    depends_on:
+      db:
+        condition: service_healthy
+  scheduler:
+    build:
+      context: .
+      dockerfile: scheduler/Dockerfile
+    volumes:
+      - ./dumps:/app/dumps
+    working_dir: /app
+    env_file:
+      - .env.example
+    depends_on:
+      db:
+        condition: service_healthy
+volumes:
+  postgres_data:
