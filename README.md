@@ -25,27 +25,26 @@
 - `datetime_found` (ставиться в БД автоматично через `DEFAULT now()`)
 
 ## Структура проєкту
-```
 
+```text
 test_task/
 ├─ db/
-│  
-└─ models.py                 # підключення до БД, створення таблиці, insert (ON CONFLICT DO NOTHING)
+│  └─ models.py                  # Підключення до БД, створення таблиці, insert (ON CONFLICT DO NOTHING)
 ├─ services/
-│  ├─ build_scraper.py          # run_once() — один повний прогін скрапера
-│  ├─ collect_cars.py           # збір URL з пагінацією
-│  ├─ fetch.py                  # HTTP-запити (Session), телефон через popUp endpoint
-│  ├─ parse.py                  # парсинг сторінки списку (pagination + links)
-│  ├─ parse_car.py              # парсинг картки авто (всі поля)
-│  └─ extract_fields_for_phone.py # витяг autoId/userId/phoneId з HTML
+│  ├─ build_scraper.py           # run_once() — один повний прогін скрапера
+│  ├─ collect_cars.py            # Збір URL з пагінацією
+│  ├─ fetch.py                   # HTTP-запити (Session), телефон через popUp endpoint
+│  ├─ parse.py                   # Парсинг сторінки списку (pagination + links)
+│  ├─ parse_car.py               # Парсинг картки авто (усі поля)
+│  └─ extract_fields_for_phone.py# Витяг autoId/userId/phoneId з HTML
 ├─ prog/
-│  └─ main.py                   # entrypoint: set_up_database() + run_once()
+│  └─ main.py                    # Entrypoint: set_up_database() + run_once()
 ├─ scheduler/
-│  ├─ Dockerfile                # cron + pg_dump + python deps
-│  └─ entrypoint.sh             # генерує cron задачі з RUN_TIME / DUMP_TIME та запускає cron -f
-├─ dumps/                       # сюди пишуться backup_YYYY-MM-DD.sql та логи
-├─ Dockerfile                   # образ застосунку
-├─ docker-compose.yml           # db + web + scheduler
+│  ├─ Dockerfile                 # Cron + pg_dump + Python deps
+│  └─ entrypoint.sh              # Генерує cron з RUN_TIME / DUMP_TIME та запускає cron -f
+├─ dumps/                        # Дампи БД та логи (backup_YYYY-MM-DD.sql, scrape.log, dump.err)
+├─ Dockerfile                    # Образ застосунку
+├─ docker-compose.yml            # db + web + scheduler
 ├─ requirements.txt
 └─ .env.example
 
